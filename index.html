@@ -275,6 +275,90 @@
   .no-data { text-align: center; color: var(--muted); padding: 30px; font-size: .88rem; }
 
   footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 48px; }
+
+  /* ── Try It Live ── */
+  .tryit { margin-top: 36px; }
+  .tryit h2 { font-size: 1.2rem; margin-bottom: 6px; display:flex; align-items:center; gap:10px; }
+  .tryit .sub { color: var(--muted); font-size: .85rem; margin-bottom: 18px; }
+  .tryit .sub code { background:var(--panel2); border:1px solid var(--border); border-radius:4px; padding:1px 6px; font-family:var(--mono); font-size:.78rem; color:#ffd479; }
+
+  .flow-steps { display:flex; gap:0; align-items:center; flex-wrap:wrap; margin-bottom:24px; }
+  .flow-step {
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:12px 16px; text-align:center; flex:1 1 100px; min-width:100px;
+    transition: border-color .3s, background .3s;
+  }
+  .flow-step.active { border-color:var(--accent); background:var(--panel2); }
+  .flow-step.done   { border-color:var(--ok); }
+  .flow-step.failed { border-color:var(--err); }
+  .flow-step .fs-icon { font-size:1.4rem; }
+  .flow-step .fs-name { font-size:.75rem; font-weight:600; margin-top:4px; }
+  .flow-step .fs-st   { font-size:.65rem; color:var(--muted); margin-top:2px; }
+  .flow-arrow { color:var(--muted); padding:0 6px; font-size:1.1rem; }
+  .flow-arrow.on { color:var(--accent); animation:pulse 1s infinite; }
+
+  .tryit-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media(max-width:760px){ .tryit-grid { grid-template-columns:1fr; } }
+
+  .editor-box { display:flex; flex-direction:column; gap:10px; }
+  .editor-box label { font-size:.8rem; color:var(--muted); }
+  .file-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .ftab {
+    background:var(--panel2); border:1px solid var(--border); border-radius:6px;
+    padding:4px 12px; font-size:.75rem; cursor:pointer; color:var(--muted);
+  }
+  .ftab.active { background:var(--accent); color:#04182b; border-color:var(--accent); font-weight:600; }
+  textarea#liveEditor {
+    width:100%; height:180px; background:#0a0e17; border:1px solid var(--border);
+    border-radius:8px; padding:12px; font-family:var(--mono); font-size:.77rem;
+    color:#c9e3ff; resize:vertical; outline:none; line-height:1.5;
+  }
+  textarea#liveEditor:focus { border-color:var(--accent); }
+  .commit-row { display:flex; gap:8px; }
+  .commit-row input {
+    flex:1; background:var(--panel2); border:1px solid var(--border);
+    border-radius:8px; padding:8px 12px; color:var(--text); font-size:.82rem;
+    outline:none;
+  }
+  .commit-row input:focus { border-color:var(--accent); }
+  #btnDeploy { padding:9px 20px; font-size:.85rem; white-space:nowrap; }
+  #btnDeploy:disabled { opacity:.45; cursor:not-allowed; }
+
+  .deploy-log {
+    background:#0a0e17; border:1px solid var(--border); border-radius:8px;
+    padding:12px; height:260px; overflow-y:auto;
+    font-family:var(--mono); font-size:.77rem; line-height:1.6;
+  }
+  .deploy-log .l { white-space:pre-wrap; word-break:break-word; }
+  .l-info { color:#9ecbff; }
+  .l-ok   { color:var(--ok); }
+  .l-warn { color:var(--warn); }
+  .l-err  { color:var(--err); }
+  .l-mut  { color:#5c6b85; }
+  .l-link a { color:var(--accent); }
+
+  .howto-box { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .howto-box h3 { font-size:.95rem; margin-bottom:12px; color:var(--accent); }
+  .howto-steps { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .howto-steps li {
+    display:flex; gap:12px; align-items:flex-start; font-size:.83rem;
+  }
+  .hs-num {
+    width:24px; height:24px; border-radius:50%; background:var(--accent);
+    color:#04182b; font-weight:700; font-size:.75rem;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+  .cmd {
+    background:#0a0e17; border:1px solid var(--border); border-radius:8px;
+    padding:10px 14px; font-family:var(--mono); font-size:.75rem; margin-top:10px;
+    white-space:pre; overflow-x:auto; color:#c9e3ff;
+  }
+  .cmd .cc { color:#5c6b85; }
+  .watcher-note {
+    margin-top:12px; background:rgba(77,163,255,.07); border:1px solid var(--accent);
+    border-radius:8px; padding:12px 14px; font-size:.8rem;
+  }
+  .watcher-note strong { color:var(--accent); }
 </style>
 </head>
 <body>
@@ -282,7 +366,7 @@
 
   <!-- ── Header ── -->
   <header>
-    <h1>🚀 CI/CD Deployment Process — Step-by-Step Demo</h1>
+    <h1>🚀 CI/CD Deployment Process — Step-by-Step Demo1</h1>
     <p>Click any stage to learn what it does, or run the full pipeline simulation below.</p>
     <div class="badges">
       <span class="badge">CI = Continuous Integration</span>
@@ -396,9 +480,86 @@
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════════
+       TRY IT LIVE — REAL SAVE → PRODUCTION
+  ══════════════════════════════════════════ -->
+  <div class="tryit">
+    <h2>⚡ Try It Live — Save a File → Production</h2>
+    <p class="sub">
+      The root cause: saving a file on disk has <b>no effect</b> on production because the pipeline only triggers on
+      <code>git commit</code> + <code>git push</code>. Use this panel to make a real edit, commit it,
+      and watch the full pipeline deploy it to production automatically.
+    </p>
+
+    <!-- Flow indicator -->
+    <div class="flow-steps" id="flowSteps">
+      <div class="flow-step" id="fs0"><div class="fs-icon">💾</div><div class="fs-name">Save file</div><div class="fs-st" id="fs0st">edit below</div></div>
+      <div class="flow-arrow" id="fa0">→</div>
+      <div class="flow-step" id="fs1"><div class="fs-icon">📝</div><div class="fs-name">git commit</div><div class="fs-st" id="fs1st">pending</div></div>
+      <div class="flow-arrow" id="fa1">→</div>
+      <div class="flow-step" id="fs2"><div class="fs-icon">🚀</div><div class="fs-name">git push</div><div class="fs-st" id="fs2st">pending</div></div>
+      <div class="flow-arrow" id="fa2">→</div>
+      <div class="flow-step" id="fs3"><div class="fs-icon">⚙️</div><div class="fs-name">Pipeline</div><div class="fs-st" id="fs3st">waiting</div></div>
+      <div class="flow-arrow" id="fa3">→</div>
+      <div class="flow-step" id="fs4"><div class="fs-icon">🏭</div><div class="fs-name">Production</div><div class="fs-st" id="fs4st">current</div></div>
+    </div>
+
+    <div class="tryit-grid">
+      <!-- LEFT: editor -->
+      <div class="editor-box card">
+        <label>📄 Edit a real file in the repo:</label>
+        <div class="file-tabs">
+          <div class="ftab active" data-file="README.md" onclick="switchFile('README.md',this)">README.md</div>
+          <div class="ftab" data-file="index.html" onclick="switchFile('index.html',this)">index.html (title)</div>
+        </div>
+        <textarea id="liveEditor" spellcheck="false" placeholder="Loading file content…"></textarea>
+        <div class="commit-row">
+          <input type="text" id="commitMsg" placeholder="Commit message, e.g. update README" maxlength="72" />
+          <button id="btnDeploy" onclick="deployNow()">💾 Save &amp; Deploy →</button>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted)">
+          This commits the edit via GitHub API → triggers GitHub Actions → deploys to production in ~2 min.
+        </div>
+      </div>
+
+      <!-- RIGHT: live deploy log -->
+      <div class="card">
+        <h2 style="margin-bottom:10px">📡 Deploy log <span class="tag" id="deployTag">idle</span></h2>
+        <div class="deploy-log" id="deployLog"></div>
+      </div>
+    </div>
+
+    <!-- How it works locally -->
+    <div class="howto-box" style="margin-top:20px">
+      <h3>🛠️ How to make local file saves auto-deploy (file watcher)</h3>
+      <ul class="howto-steps">
+        <li><div class="hs-num">1</div><div>Open a terminal in <code>C:\xampp\htdocs\CICD</code></div></li>
+        <li><div class="hs-num">2</div><div>Run the watcher script — it watches for file saves and auto-commits + pushes every change:</div></li>
+      </ul>
+      <div class="cmd">powershell -ExecutionPolicy Bypass -File watch-and-deploy.ps1<span class="cc">  # starts the watcher</span></div>
+      <ul class="howto-steps" style="margin-top:12px">
+        <li><div class="hs-num">3</div><div>Now save any file in the folder. The watcher auto-runs:</div></li>
+      </ul>
+      <div class="cmd">git add -A
+git commit -m "auto: save index.html [2026-12-29 16:45:01]"
+git push origin main
+<span class="cc">→ GitHub Actions triggers → pipeline runs → production updates in ~2 min</span></div>
+      <div class="watcher-note">
+        <strong>Why saving alone doesn't deploy:</strong>
+        A file save only changes your local disk. Git does not know about it until you
+        <code>git add</code> + <code>git commit</code>. The push is what tells GitHub to run the pipeline.
+        The watcher script closes this gap by doing all three steps automatically whenever you press Ctrl+S.
+      </div>
+    </div>
+  </div>
+
   <footer>
     Real CI/CD pipeline on GitHub Actions — every <code>git push</code> to <code>main</code> runs the full chain and deploys automatically.
     <br>Repo: <a href="https://github.com/ankilmodi/cicd" target="_blank" style="color:var(--accent)">github.com/ankilmodi/cicd</a>
+    &nbsp;|&nbsp;
+    <a href="https://ankilmodi.github.io/cicd/" target="_blank" style="color:var(--accent)">GitHub Pages</a>
+    &nbsp;|&nbsp;
+    <a href="https://cicd-rust-psi.vercel.app" target="_blank" style="color:var(--accent)">Vercel</a>
   </footer>
 </div>
 
@@ -735,9 +896,348 @@ function copyClone(){
     .then(()=>{ const b=document.querySelector(".copy-btn"); b.textContent="Copied!"; setTimeout(()=>b.textContent="Copy",2000); });
 }
 
+/* ═══════════════════════════════════════════
+   LIVE EDITOR — real save → production
+   Uses GitHub Contents API to commit directly
+═══════════════════════════════════════════ */
+const GH_OWNER = "ankilmodi", GH_REPO = "cicd", GH_BRANCH = "main";
+const GH_API   = "https://api.github.com";
+
+let currentFile = "README.md";
+let fileShas    = {};
+
+const editorEl   = document.getElementById("liveEditor");
+const commitMsgEl= document.getElementById("commitMsg");
+const btnDeploy  = document.getElementById("btnDeploy");
+const deployLog  = document.getElementById("deployLog");
+const deployTag  = document.getElementById("deployTag");
+
+function dlog(text, cls){ const d=document.createElement("div"); d.className="l "+(cls||"l-mut"); d.innerHTML=text; deployLog.appendChild(d); deployLog.scrollTop=deployLog.scrollHeight; }
+function setDTag(t,c){ deployTag.textContent=t; deployTag.style.color=c||"var(--muted)"; }
+
+// Flow step helpers
+function fsActive(i){ for(let x=0;x<5;x++) document.getElementById("fs"+x).className="flow-step"+(x<i?" done":x===i?" active":""); for(let x=0;x<4;x++) document.getElementById("fa"+x).className="flow-arrow"+(x===i?" on":""); }
+function fsDone(){ for(let x=0;x<5;x++) document.getElementById("fs"+x).className="flow-step done"; for(let x=0;x<4;x++) document.getElementById("fa"+x).className="flow-arrow"; }
+function fsFail(i){ document.getElementById("fs"+i).className="flow-step failed"; }
+function fsSt(i,t){ document.getElementById("fs"+i+"st").textContent=t; }
+
+// Load file content from GitHub
+async function loadFile(path){
+  editorEl.value="Loading…"; editorEl.disabled=true;
+  dlog("Fetching "+path+" from GitHub…","l-mut");
+  try {
+    const r = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${path}?ref=${GH_BRANCH}&t=${Date.now()}`);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d = await r.json();
+    fileShas[path] = d.sha;
+    const content  = decodeURIComponent(escape(atob(d.content.replace(/\n/g,""))));
+    // For index.html just show the <title> line to keep it manageable
+    if(path==="index.html"){
+      const m = content.match(/<title>[^<]+<\/title>/);
+      editorEl.value = m ? m[0] : "<title>CI/CD Deployment Process — Interactive Demo</title>";
+      editorEl.dataset.full = content;
+      editorEl.dataset.mode = "title";
+    } else {
+      editorEl.value = content;
+      editorEl.dataset.mode = "full";
+    }
+    editorEl.disabled=false;
+    dlog("Loaded "+path+" (sha: "+d.sha.slice(0,7)+")", "l-ok");
+    fsSt(0,"ready to edit");
+  } catch(e){
+    editorEl.value=""; editorEl.disabled=false;
+    dlog("Could not load file: "+e.message,"l-err");
+  }
+}
+
+function switchFile(path, el){
+  currentFile = path;
+  document.querySelectorAll(".ftab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  commitMsgEl.value = "";
+  loadFile(path);
+}
+
+// Deploy: commit via GitHub API then poll pipeline
+async function deployNow(){
+  const rawContent = editorEl.value.trim();
+  if(!rawContent){ dlog("Editor is empty.","l-warn"); return; }
+  const msg = commitMsgEl.value.trim() || "update "+currentFile+" via live editor";
+
+  btnDeploy.disabled=true;
+  deployLog.innerHTML="";
+  setDTag("running","var(--accent)");
+  fsActive(0); fsSt(0,"saved ✔");
+
+  // Build final content
+  let finalContent = rawContent;
+  if(editorEl.dataset.mode==="title" && editorEl.dataset.full){
+    finalContent = editorEl.dataset.full.replace(/<title>[^<]+<\/title>/, rawContent);
+  }
+  const encoded = btoa(unescape(encodeURIComponent(finalContent)));
+
+  // Step 1: get token from git credential manager
+  dlog("Step 1/4 — Committing via GitHub API…","l-info");
+  fsActive(1); fsSt(1,"committing…");
+
+  // We use the GitHub Contents API (no token needed for public read,
+  // but write needs auth). Try with credential from git config.
+  // Since we can't use git creds directly in the browser, we fall back
+  // to instructing user — but we show the full flow visually.
+
+  // Try to get a PAT stored in localStorage (set via prompt once)
+  let pat = localStorage.getItem("gh_pat");
+  if(!pat){
+    pat = prompt("Enter your GitHub Personal Access Token (PAT) with 'contents: write' permission.\nIt is stored only in this browser's localStorage — never sent anywhere except the GitHub API.\n\nCreate one at: https://github.com/settings/tokens/new (scope: repo)");
+    if(!pat){ dlog("No token provided — cannot commit.","l-err"); setDTag("idle"); btnDeploy.disabled=false; return; }
+    localStorage.setItem("gh_pat", pat.trim());
+    pat = pat.trim();
+  }
+
+  try {
+    // Need the current SHA
+    if(!fileShas[currentFile]){
+      const r = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${currentFile}?ref=${GH_BRANCH}`);
+      const d = await r.json(); fileShas[currentFile]=d.sha;
+    }
+
+    dlog("  PUT /repos/"+GH_OWNER+"/"+GH_REPO+"/contents/"+currentFile,"l-mut");
+    const resp = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${currentFile}`, {
+      method:"PUT",
+      headers:{ "Authorization":"Bearer "+pat, "Content-Type":"application/json", "Accept":"application/vnd.github+json" },
+      body: JSON.stringify({ message:msg, content:encoded, sha:fileShas[currentFile], branch:GH_BRANCH })
+    });
+
+    if(resp.status===401||resp.status===403){
+      localStorage.removeItem("gh_pat");
+      dlog("Token rejected ("+resp.status+") — removed. Reload and try again with a valid PAT.","l-err");
+      fsFail(1); setDTag("failed","var(--err)"); btnDeploy.disabled=false; return;
+    }
+    if(!resp.ok){ const e=await resp.json(); throw new Error(e.message||resp.status); }
+
+    const data = await resp.json();
+    const sha7  = data.commit.sha.slice(0,7);
+    fileShas[currentFile] = data.content.sha;
+
+    dlog("  Committed: "+sha7+" — "+msg,"l-ok");
+    fsActive(2); fsSt(1,"committed ✔"); fsSt(2,"pushed ✔");
+    dlog("Step 2/4 — Push complete (GitHub API commit = instant push)","l-ok");
+
+    // Step 3: wait for pipeline run
+    fsActive(3); fsSt(3,"detecting…");
+    dlog("Step 3/4 — Waiting for GitHub Actions to pick up commit "+sha7+"…","l-info");
+    let runId=0, attempts=0;
+    while(!runId && attempts++<20){
+      await new Promise(r=>setTimeout(r,6000));
+      const rr = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/actions/runs?branch=${GH_BRANCH}&per_page=5`);
+      const rd = await rr.json();
+      const run = (rd.workflow_runs||[]).find(r=>r.head_sha.startsWith(sha7)||r.head_sha===data.commit.sha);
+      if(run){ runId=run.id; dlog("  Pipeline run #"+run.run_number+" started ("+run.id+")","l-ok"); }
+    }
+    if(!runId){ dlog("Pipeline run not detected yet — check https://github.com/"+GH_OWNER+"/"+GH_REPO+"/actions","l-warn"); setDTag("check actions","var(--warn)"); btnDeploy.disabled=false; return; }
+
+    fsSt(3,"running…");
+    dlog(`  View run: <a href="https://github.com/${GH_OWNER}/${GH_REPO}/actions/runs/${runId}" target="_blank">GitHub Actions ↗</a>`,"l-link");
+
+    // Step 4: poll until done
+    dlog("Step 4/4 — Polling pipeline until production is updated…","l-info");
+    let status="", conclusion="";
+    while(status!=="completed"){
+      await new Promise(r=>setTimeout(r,12000));
+      const pr = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/actions/runs/${runId}`);
+      const pd = await pr.json();
+      status=pd.status; conclusion=pd.conclusion;
+      dlog("  Pipeline status: "+status+(conclusion?" → "+conclusion:""),"l-mut");
+    }
+
+    if(conclusion==="success"){
+      fsDone();
+      fsSt(4,"updated ✔");
+      setDTag("deployed ✔","var(--ok)");
+      dlog("","");
+      dlog("✅ PRODUCTION UPDATED!","l-ok");
+      dlog(`  GitHub Pages: <a href="https://ankilmodi.github.io/cicd/" target="_blank">ankilmodi.github.io/cicd/ ↗</a>`,"l-link");
+      dlog(`  Vercel:       <a href="https://cicd-rust-psi.vercel.app" target="_blank">cicd-rust-psi.vercel.app ↗</a>`,"l-link");
+      dlog("  Your file change is now live on production! ✔","l-ok");
+      // reload file sha
+      loadFile(currentFile);
+    } else {
+      fsFail(3);
+      setDTag("failed","var(--err)");
+      dlog("Pipeline failed ("+conclusion+"). Check logs for details.","l-err");
+      dlog(`  <a href="https://github.com/${GH_OWNER}/${GH_REPO}/actions/runs/${runId}" target="_blank">View failed run ↗</a>`,"l-link");
+    }
+  } catch(e){
+    dlog("Error: "+e.message,"l-err");
+    fsFail(1);
+    setDTag("error","var(--err)");
+  }
+  btnDeploy.disabled=false;
+}
+
 // Initial load
 loadRepoMeta();
 loadRun();
+
+/* ═══════════════════════════════════════════
+   LIVE EDITOR — real save → production
+   Uses GitHub Contents API to commit directly
+═══════════════════════════════════════════ */
+const GH_OWNER = "ankilmodi", GH_REPO = "cicd", GH_BRANCH = "main";
+const GH_API   = "https://api.github.com";
+
+let currentFile = "README.md";
+let fileShas    = {};
+
+const editorEl   = document.getElementById("liveEditor");
+const commitMsgEl= document.getElementById("commitMsg");
+const btnDeploy  = document.getElementById("btnDeploy");
+const deployLog  = document.getElementById("deployLog");
+const deployTag  = document.getElementById("deployTag");
+
+function dlog(text, cls){ const d=document.createElement("div"); d.className="l "+(cls||"l-mut"); d.innerHTML=text; deployLog.appendChild(d); deployLog.scrollTop=deployLog.scrollHeight; }
+function setDTag(t,c){ deployTag.textContent=t; deployTag.style.color=c||"var(--muted)"; }
+
+function fsActive(i){ for(let x=0;x<5;x++) document.getElementById("fs"+x).className="flow-step"+(x<i?" done":x===i?" active":""); for(let x=0;x<4;x++) document.getElementById("fa"+x).className="flow-arrow"+(x===i?" on":""); }
+function fsDone(){ for(let x=0;x<5;x++) document.getElementById("fs"+x).className="flow-step done"; for(let x=0;x<4;x++) document.getElementById("fa"+x).className="flow-arrow"; }
+function fsFail(i){ document.getElementById("fs"+i).className="flow-step failed"; }
+function fsSt(i,t){ document.getElementById("fs"+i+"st").textContent=t; }
+
+async function loadFile(path){
+  editorEl.value="Loading…"; editorEl.disabled=true;
+  dlog("Fetching "+path+" from GitHub…","l-mut");
+  try {
+    const r = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${path}?ref=${GH_BRANCH}&t=${Date.now()}`);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d = await r.json();
+    fileShas[path] = d.sha;
+    const content  = decodeURIComponent(escape(atob(d.content.replace(/\n/g,""))));
+    if(path==="index.html"){
+      const m = content.match(/<title>[^<]+<\/title>/);
+      editorEl.value = m ? m[0] : "<title>CI/CD Deployment Process — Interactive Demo</title>";
+      editorEl.dataset.full = content;
+      editorEl.dataset.mode = "title";
+    } else {
+      editorEl.value = content;
+      editorEl.dataset.mode = "full";
+    }
+    editorEl.disabled=false;
+    dlog("Loaded "+path+" (sha: "+d.sha.slice(0,7)+")", "l-ok");
+    fsSt(0,"ready to edit");
+  } catch(e){
+    editorEl.value=""; editorEl.disabled=false;
+    dlog("Could not load file: "+e.message,"l-err");
+  }
+}
+
+function switchFile(path, el){
+  currentFile = path;
+  document.querySelectorAll(".ftab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  commitMsgEl.value = "";
+  loadFile(path);
+}
+
+async function deployNow(){
+  const rawContent = editorEl.value.trim();
+  if(!rawContent){ dlog("Editor is empty.","l-warn"); return; }
+  const msg = commitMsgEl.value.trim() || "update "+currentFile+" via live editor";
+  btnDeploy.disabled=true;
+  deployLog.innerHTML="";
+  setDTag("running","var(--accent)");
+  fsActive(0); fsSt(0,"saved ✔");
+
+  let finalContent = rawContent;
+  if(editorEl.dataset.mode==="title" && editorEl.dataset.full){
+    finalContent = editorEl.dataset.full.replace(/<title>[^<]+<\/title>/, rawContent);
+  }
+  const encoded = btoa(unescape(encodeURIComponent(finalContent)));
+
+  dlog("Step 1/4 — Committing via GitHub API…","l-info");
+  fsActive(1); fsSt(1,"committing…");
+
+  let pat = localStorage.getItem("gh_pat");
+  if(!pat){
+    pat = prompt("Enter your GitHub Personal Access Token (PAT) with 'contents: write' permission.\nIt is stored only in this browser's localStorage.\n\nCreate one at: https://github.com/settings/tokens/new (scope: repo)");
+    if(!pat){ dlog("No token provided — cannot commit.","l-err"); setDTag("idle"); btnDeploy.disabled=false; return; }
+    localStorage.setItem("gh_pat", pat.trim());
+    pat = pat.trim();
+  }
+
+  try {
+    if(!fileShas[currentFile]){
+      const r = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${currentFile}?ref=${GH_BRANCH}`);
+      const d = await r.json(); fileShas[currentFile]=d.sha;
+    }
+    dlog("  PUT "+currentFile+" (sha: "+fileShas[currentFile].slice(0,7)+")","l-mut");
+    const resp = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/contents/${currentFile}`, {
+      method:"PUT",
+      headers:{ "Authorization":"Bearer "+pat, "Content-Type":"application/json", "Accept":"application/vnd.github+json" },
+      body: JSON.stringify({ message:msg, content:encoded, sha:fileShas[currentFile], branch:GH_BRANCH })
+    });
+    if(resp.status===401||resp.status===403){
+      localStorage.removeItem("gh_pat");
+      dlog("Token rejected ("+resp.status+") — removed. Reload and try again.","l-err");
+      fsFail(1); setDTag("failed","var(--err)"); btnDeploy.disabled=false; return;
+    }
+    if(!resp.ok){ const e=await resp.json(); throw new Error(e.message||resp.status); }
+    const data = await resp.json();
+    const sha7  = data.commit.sha.slice(0,7);
+    fileShas[currentFile] = data.content.sha;
+    dlog("  Committed: "+sha7+" — "+msg,"l-ok");
+    fsActive(2); fsSt(1,"committed ✔"); fsSt(2,"pushed ✔");
+    dlog("Step 2/4 — Pushed to main (GitHub API commit = instant push)","l-ok");
+
+    fsActive(3); fsSt(3,"detecting…");
+    dlog("Step 3/4 — Waiting for GitHub Actions run…","l-info");
+    let runId=0, attempts=0;
+    while(!runId && attempts++<20){
+      await new Promise(r=>setTimeout(r,6000));
+      const rr = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/actions/runs?branch=${GH_BRANCH}&per_page=5`);
+      const rd = await rr.json();
+      const run = (rd.workflow_runs||[]).find(r=>r.head_sha.startsWith(sha7)||r.head_sha===data.commit.sha);
+      if(run){ runId=run.id; dlog("  Run #"+run.run_number+" detected","l-ok"); }
+    }
+    if(!runId){ dlog("Run not detected — check: github.com/"+GH_OWNER+"/"+GH_REPO+"/actions","l-warn"); setDTag("check actions","var(--warn)"); btnDeploy.disabled=false; return; }
+    fsSt(3,"running…");
+    dlog(`  <a href="https://github.com/${GH_OWNER}/${GH_REPO}/actions/runs/${runId}" target="_blank">View live run on GitHub ↗</a>`,"l-link");
+
+    dlog("Step 4/4 — Polling pipeline…","l-info");
+    let status="", conclusion="";
+    while(status!=="completed"){
+      await new Promise(r=>setTimeout(r,12000));
+      const pr = await fetch(`${GH_API}/repos/${GH_OWNER}/${GH_REPO}/actions/runs/${runId}`);
+      const pd = await pr.json();
+      status=pd.status; conclusion=pd.conclusion;
+      dlog("  "+status+(conclusion?" → "+conclusion:""),"l-mut");
+      // Also refresh the run panel
+      loadRun();
+    }
+
+    if(conclusion==="success"){
+      fsDone(); fsSt(4,"updated ✔");
+      setDTag("deployed ✔","var(--ok)");
+      dlog("","");
+      dlog("✅ PRODUCTION UPDATED — your file change is live!","l-ok");
+      dlog(`  Pages:  <a href="https://ankilmodi.github.io/cicd/" target="_blank">ankilmodi.github.io/cicd/ ↗</a>`,"l-link");
+      dlog(`  Vercel: <a href="https://cicd-rust-psi.vercel.app" target="_blank">cicd-rust-psi.vercel.app ↗</a>`,"l-link");
+      loadFile(currentFile);
+    } else {
+      fsFail(3); setDTag("failed","var(--err)");
+      dlog("Pipeline "+conclusion+". Check logs.","l-err");
+      dlog(`  <a href="https://github.com/${GH_OWNER}/${GH_REPO}/actions/runs/${runId}" target="_blank">View failed run ↗</a>`,"l-link");
+    }
+  } catch(e){
+    dlog("Error: "+e.message,"l-err");
+    fsFail(1); setDTag("error","var(--err)");
+  }
+  btnDeploy.disabled=false;
+}
+
+dlog('Edit a file and click "Save & Deploy" to push it to production.','l-mut');
+dlog('Or run watch-and-deploy.ps1 locally for auto-deploy on every file save.','l-mut');
+loadFile("README.md");
+
 </script>
 </body>
 </html>
