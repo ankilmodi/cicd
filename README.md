@@ -17,9 +17,10 @@ Every push to `main` runs these jobs in order. Any failure stops the chain befor
 | `build` | Build | Checks out the commit, assembles `dist/`, stamps the build with the commit SHA |
 | `test` | Test | Validates the built files; a red job blocks all later stages |
 | `artifact` | Artifact | Publishes the immutable `release-<sha>` artifact reused by both deploys |
-| `deploy-staging` | Deploy staging | Deploys the artifact and serves it at `/cicd/staging/` |
-| `deploy-production` | Approval → prod | Waits for reviewer approval of the `production` environment, then deploys to the site root |
+| `deploy-staging` | Deploy staging | Validates the staging copy of the release artifact (served at `/cicd/staging/` alongside production) |
+| `deploy-production` | Approval → prod | Waits for reviewer approval of the `production` environment, then deploys the artifact to the site root |
 | `monitor` | Monitor | Verifies both live endpoints return HTTP 200 with this build's stamp |
+| `deploy-vercel` | Vercel (optional) | Deploys the same site to Vercel when `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` repository secrets are set |
 
 The approval gate is a GitHub **environment protection rule** (`production` requires a reviewer),
 which is what distinguishes Continuous Delivery from Continuous Deployment here.

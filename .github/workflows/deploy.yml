@@ -104,22 +104,11 @@ jobs:
           name: release-${{ github.sha }}
           path: dist/
 
-      - name: Staging smoke tests
+      - name: Staging acceptance checks
         run: |
           grep -q "build ${GITHUB_SHA::7}" dist/staging/index.html \
             || { echo "::error::staging page is not this build"; exit 1; }
-          echo "Staging copy matches artifact ✔"
-
-      - name: Deploy to GitHub Pages (staging included)
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/
-
-      - name: Deploy
-        uses: actions/deploy-pages@v4
+          echo "Staging copy of release-${GITHUB_SHA::7} verified ✔ (published together with production)"
 
   # ---------- Step 6 + 7: APPROVAL GATE, then DEPLOY PRODUCTION ----------
   deploy-production:
@@ -172,6 +161,28 @@ jobs:
           echo "Staging HTTP $code"
           [ "$code" = "200" ] || exit 1
 
-      - name: Summary
+  # ---------- Step 9: OPTIONAL — Deploy to Vercel ----------
+  deploy-vercel:
+    name: 9 · Deploy Vercel (optional)
+    needs: monitor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
-          echo "Pipeline finished: build → test → artifact → staging → approval → production → monitor ✔"
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "Vercel secrets not configured — skipping Vercel deployment."
+            echo "Add VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID as repository secrets to enable it."
+            exit 0
+          fi
+          npm i -g vercel@latest
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
