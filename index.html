@@ -26,19 +26,19 @@
     line-height: 1.6;
     padding: 24px 16px 80px;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
 
+  /* ── Header ── */
   header { text-align: center; margin-bottom: 32px; }
   header h1 { font-size: 1.9rem; letter-spacing: .5px; }
   header p { color: var(--muted); margin-top: 6px; }
-
   .badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
   .badge {
     background: var(--panel2); border: 1px solid var(--border);
     padding: 6px 14px; border-radius: 20px; font-size: .8rem; color: var(--muted);
   }
 
-  /* Pipeline track */
+  /* ── Pipeline track ── */
   .pipeline {
     display: flex; align-items: stretch; gap: 0;
     overflow-x: auto; padding: 10px 4px 18px;
@@ -65,7 +65,6 @@
   .stage .icon { font-size: 1.6rem; }
   .stage .name { font-size: .85rem; font-weight: 600; margin-top: 6px; }
   .stage .sub  { font-size: .7rem; color: var(--muted); }
-
   .arrow {
     display: flex; align-items: center; justify-content: center;
     color: var(--muted); padding: 0 8px; font-size: 1.1rem; flex: 0 0 auto;
@@ -73,7 +72,7 @@
   .arrow.flowing { color: var(--accent); animation: pulse 1s infinite; }
   @keyframes pulse { 50% { opacity: .35; } }
 
-  /* Layout */
+  /* ── Layout grid ── */
   .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 
@@ -88,17 +87,18 @@
   }
   .card p.lead { color: var(--muted); font-size: .88rem; margin: 6px 0 14px; }
 
+  /* terminal */
   .term {
     background: #0a0e17; border: 1px solid var(--border); border-radius: 8px;
-    padding: 12px; height: 340px; overflow-y: auto;
+    padding: 12px; height: 300px; overflow-y: auto;
     font-family: var(--mono); font-size: .78rem; line-height: 1.55;
   }
   .term .line { white-space: pre-wrap; word-break: break-word; }
-  .t-info  { color: #9ecbff; }
-  .t-ok    { color: var(--ok); }
-  .t-warn  { color: var(--warn); }
-  .t-err   { color: var(--err); }
-  .t-mut   { color: #5c6b85; }
+  .t-info { color: #9ecbff; }
+  .t-ok   { color: var(--ok); }
+  .t-warn { color: var(--warn); }
+  .t-err  { color: var(--err); }
+  .t-mut  { color: #5c6b85; }
 
   ul.learn { list-style: none; margin-top: 10px; }
   ul.learn li {
@@ -108,7 +108,7 @@
   ul.learn li:last-child { border-bottom: none; }
   ul.learn li::before { content: "✔"; position: absolute; left: 4px; color: var(--ok); }
 
-  /* Controls */
+  /* controls */
   .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 18px; justify-content: center; }
   button {
     background: var(--accent); color: #04182b; border: none; border-radius: 8px;
@@ -119,7 +119,7 @@
   button.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
   button:disabled { opacity: .45; cursor: not-allowed; }
 
-  /* Detail panel */
+  /* detail panel */
   .detail-body h3 { font-size: .95rem; margin-bottom: 8px; color: var(--accent); }
   .detail-body .def { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
   .detail-body code {
@@ -133,16 +133,15 @@
   }
   .snippet .c { color: #5c6b85; }
 
-  /* Approval banner */
+  /* approval banner */
   .banner {
     display: none; margin-top: 14px; padding: 14px 16px; border-radius: 10px;
-    background: rgba(243,156,18,.08); border: 1px solid var(--warn);
-    font-size: .87rem;
+    background: rgba(243,156,18,.08); border: 1px solid var(--warn); font-size: .87rem;
   }
   .banner.show { display: block; }
   .banner button { margin-top: 10px; }
 
-  /* Env row */
+  /* env row */
   .envs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
   .env {
     background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
@@ -153,12 +152,135 @@
   .env.live { border-color: var(--ok); }
   .env.live .st { color: var(--ok); }
 
-  footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 40px; }
+  /* ══════════════════════════════════════════════
+     LIVE GITHUB SECTION
+  ══════════════════════════════════════════════ */
+  .live-section { margin-top: 36px; }
+  .live-section h2 {
+    font-size: 1.2rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .live-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--ok);
+    box-shadow: 0 0 8px var(--ok); animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  /* repo card */
+  .repo-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; margin-bottom: 20px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  @media (max-width: 700px) { .repo-card { grid-template-columns: 1fr; } }
+  .repo-card .repo-left { display: flex; flex-direction: column; gap: 10px; }
+  .repo-name {
+    font-size: 1.1rem; font-weight: 700; color: var(--accent);
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+  }
+  .repo-name:hover { text-decoration: underline; }
+  .repo-meta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .repo-meta span { font-size: .78rem; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .repo-desc { font-size: .84rem; color: var(--muted); }
+  .repo-clone {
+    background: #0a0e17; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-family: var(--mono); font-size: .75rem; color: #ffd479;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .copy-btn {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 4px; padding: 2px 8px; font-size: .7rem; cursor: pointer; flex-shrink: 0;
+  }
+  .copy-btn:hover { color: var(--text); }
+
+  /* deploy urls */
+  .deploy-urls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) { .deploy-urls { grid-template-columns: 1fr; } }
+  .deploy-url {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; text-align: center;
+  }
+  .deploy-url .du-icon { font-size: 1.4rem; }
+  .deploy-url .du-label { font-size: .7rem; color: var(--muted); margin: 4px 0 2px; }
+  .deploy-url a {
+    color: var(--accent); font-size: .75rem; word-break: break-all;
+    text-decoration: none; font-family: var(--mono);
+  }
+  .deploy-url a:hover { text-decoration: underline; }
+  .deploy-url.green { border-color: var(--ok); }
+
+  /* pipeline steps */
+  .steps-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 24px 0 12px; flex-wrap: wrap; gap: 10px;
+  }
+  .steps-header h3 { font-size: 1rem; }
+  .refresh-btn {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--accent);
+    border-radius: 8px; padding: 6px 16px; font-size: .8rem; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .refresh-btn:hover { background: var(--panel); }
+  .run-info {
+    font-size: .78rem; color: var(--muted); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .run-info a { color: var(--accent); text-decoration: none; }
+  .run-info a:hover { text-decoration: underline; }
+
+  .steps-grid { display: flex; flex-direction: column; gap: 10px; }
+  .step-row {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; display: grid;
+    grid-template-columns: 36px 28px 1fr auto; align-items: center; gap: 12px;
+  }
+  .step-row.s-success { border-left: 3px solid var(--ok); }
+  .step-row.s-failure { border-left: 3px solid var(--err); }
+  .step-row.s-running { border-left: 3px solid var(--accent); }
+  .step-row.s-queued  { border-left: 3px solid var(--border); }
+  .step-row.s-skipped { border-left: 3px solid var(--muted); opacity: .6; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem; font-weight: 700; background: var(--panel2);
+  }
+  .s-success .step-num { background: var(--ok); color: #06281a; border-color: var(--ok); }
+  .s-failure .step-num { background: var(--err); color: #fff; border-color: var(--err); }
+  .s-running .step-num { background: var(--accent); color: #04182b; border-color: var(--accent); animation: pulse 1s infinite; }
+  .step-icon { font-size: 1.3rem; text-align: center; }
+  .step-body .step-name { font-weight: 600; font-size: .9rem; }
+  .step-body .step-desc { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+  .step-body .step-desc a { color: var(--accent); text-decoration: none; }
+  .step-body .step-desc a:hover { text-decoration: underline; }
+  .step-status {
+    text-align: right; font-size: .75rem; white-space: nowrap;
+  }
+  .step-status .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 20px;
+    font-weight: 600; font-size: .7rem; border: 1px solid;
+  }
+  .pill-success { color: var(--ok); border-color: var(--ok); background: rgba(46,204,113,.08); }
+  .pill-failure { color: var(--err); border-color: var(--err); background: rgba(231,76,60,.08); }
+  .pill-running { color: var(--accent); border-color: var(--accent); background: rgba(77,163,255,.08); }
+  .pill-queued  { color: var(--muted); border-color: var(--border); }
+  .pill-skipped { color: var(--muted); border-color: var(--border); }
+  .step-duration { font-size: .7rem; color: var(--muted); margin-top: 3px; }
+
+  .spinner {
+    display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border);
+    border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .no-data { text-align: center; color: var(--muted); padding: 30px; font-size: .88rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 48px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <!-- ── Header ── -->
   <header>
     <h1>🚀 CI/CD Deployment Process — Step-by-Step Demo</h1>
     <p>Click any stage to learn what it does, or run the full pipeline simulation below.</p>
@@ -169,9 +291,8 @@
     </div>
   </header>
 
-  <div class="pipeline" id="pipeline">
-    <!-- stages injected by JS -->
-  </div>
+  <!-- ── Pipeline track ── -->
+  <div class="pipeline" id="pipeline"></div>
 
   <div class="controls">
     <button id="btnRun">▶ Run full pipeline</button>
@@ -179,143 +300,155 @@
     <button id="btnReset" class="ghost">↺ Reset</button>
   </div>
 
+  <!-- ── Simulation grid ── -->
   <div class="grid">
-    <!-- LEFT: terminal + envs -->
     <div class="card">
       <h2>🖥️ Pipeline output <span class="tag" id="statusTag">idle</span></h2>
-      <p class="lead">This console shows what a CI/CD server (Jenkins, GitHub Actions, GitLab CI, Azure DevOps…) logs while it runs your pipeline.</p>
+      <p class="lead">This console shows what a CI/CD server (GitHub Actions, Jenkins, GitLab CI…) logs while running your pipeline.</p>
       <div class="term" id="term"></div>
-
       <div class="banner" id="approval">
-        ⏸️ <b>Manual approval gate</b> — the build passed all tests and is deployed to <b>Staging</b>.
-        A release manager must approve before it goes to <b>Production</b>.
+        ⏸️ <b>Manual approval gate</b> — build passed all tests and is deployed to <b>Staging</b>.
+        A release manager must approve before going to <b>Production</b>.
         <br><button id="btnApprove">✅ Approve &amp; deploy to production</button>
       </div>
-
       <div class="envs">
         <div class="env" id="envDev"><div class="dot">💻</div>DEV<span class="st" id="devSt">v1.0.0</span></div>
         <div class="env" id="envStg"><div class="dot">🧪</div>STAGING<span class="st" id="stgSt">v1.0.0</span></div>
         <div class="env" id="envPrd"><div class="dot">🏭</div>PRODUCTION<span class="st" id="prdSt">v1.0.0</span></div>
       </div>
     </div>
-
-    <!-- RIGHT: stage detail -->
     <div class="card">
       <h2>📚 What happens in each stage</h2>
       <p class="lead">Select a stage above, or press Run — the panel follows the pipeline.</p>
-      <div class="detail-body" id="detail">
-        <h3>Welcome</h3>
-        <div class="def">
-          CI/CD automates the path from <code>git push</code> to a running application.
-          Every stage below is automated except the optional approval gate.
-          Start the simulation to watch a change travel from a developer's commit to production.
-        </div>
-        <ul class="learn">
-          <li><b>CI</b> merges code fast and keeps it always buildable and tested.</li>
-          <li><b>Continuous Delivery</b> keeps every good build ready to release.</li>
-          <li><b>Continuous Deployment</b> releases good builds automatically, no human gate.</li>
-        </ul>
-      </div>
+      <div class="detail-body" id="detail"></div>
     </div>
   </div>
 
-  <footer>Demo page — static HTML + JS, no dependencies. Open directly or serve from XAMPP at /CICD/index.html</footer>
+  <!-- ══════════════════════════════════════════
+       LIVE GITHUB REPOSITORY SECTION
+  ══════════════════════════════════════════ -->
+  <div class="live-section">
+    <h2>
+      <div class="live-dot"></div>
+      Live GitHub Repository — Real CI/CD Process
+    </h2>
+
+    <!-- Repo card -->
+    <div class="repo-card">
+      <div class="repo-left">
+        <a class="repo-name" href="https://github.com/ankilmodi/cicd" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          ankilmodi / cicd
+        </a>
+        <div class="repo-desc">Interactive CI/CD deployment process demo — automated pipeline: build → test → artifact → staging → production → monitor</div>
+        <div class="repo-meta">
+          <span>⭐ <span id="repoStars">—</span></span>
+          <span>🍴 <span id="repoForks">—</span></span>
+          <span>🌿 <span id="repoBranch">main</span></span>
+          <span>📅 Updated: <span id="repoUpdated">—</span></span>
+        </div>
+        <div class="repo-clone">
+          <span id="cloneUrl">git clone https://github.com/ankilmodi/cicd.git</span>
+          <button class="copy-btn" onclick="copyClone()">Copy</button>
+        </div>
+      </div>
+
+      <!-- Live deployment URLs -->
+      <div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:10px;font-weight:600;">🌐 Live Deployments</div>
+        <div class="deploy-urls" style="grid-template-columns:1fr 1fr;">
+          <div class="deploy-url green">
+            <div class="du-icon">🏭</div>
+            <div class="du-label">Production (GitHub Pages)</div>
+            <a href="https://ankilmodi.github.io/cicd/" target="_blank">ankilmodi.github.io/cicd/</a>
+          </div>
+          <div class="deploy-url green">
+            <div class="du-icon">▲</div>
+            <div class="du-label">Production (Vercel)</div>
+            <a href="https://cicd-rust-psi.vercel.app" target="_blank">cicd-rust-psi.vercel.app</a>
+          </div>
+          <div class="deploy-url">
+            <div class="du-icon">🧪</div>
+            <div class="du-label">Staging (GitHub Pages)</div>
+            <a href="https://ankilmodi.github.io/cicd/staging/" target="_blank">…/cicd/staging/</a>
+          </div>
+          <div class="deploy-url">
+            <div class="du-icon">📋</div>
+            <div class="du-label">Actions / Runs</div>
+            <a href="https://github.com/ankilmodi/cicd/actions" target="_blank">github.com/…/actions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline Steps header -->
+    <div class="steps-header">
+      <h3>⚙️ Real Pipeline Steps — Latest GitHub Actions Run</h3>
+      <button class="refresh-btn" id="btnRefresh" onclick="loadRun()">
+        <span id="refreshIcon">🔄</span> Refresh live status
+      </button>
+    </div>
+    <div class="run-info" id="runInfo">
+      <span class="spinner"></span> Loading latest run from GitHub…
+    </div>
+    <div class="steps-grid" id="stepsGrid">
+      <div class="no-data">Fetching pipeline data…</div>
+    </div>
+  </div>
+
+  <footer>
+    Real CI/CD pipeline on GitHub Actions — every <code>git push</code> to <code>main</code> runs the full chain and deploys automatically.
+    <br>Repo: <a href="https://github.com/ankilmodi/cicd" target="_blank" style="color:var(--accent)">github.com/ankilmodi/cicd</a>
+  </footer>
 </div>
 
 <script>
-/* ---------- Stage definitions ---------- */
+/* ═══════════════════════════════════════════
+   SIMULATION (original logic)
+═══════════════════════════════════════════ */
 const STAGES = [
-  {
-    id: "commit", icon: "📝", name: "1. Commit", sub: "git push",
-    title: "Step 1 — Commit & Push (the trigger)",
-    def: "A developer finishes a feature, commits to a branch and pushes to the Git repository. The push event is the trigger that starts the whole pipeline.",
-    learn: [
-      "Developers work on short-lived feature branches; small commits merge fast.",
-      "The push webhook notifies the CI server (no one builds by hand).",
-      "Commit messages + branch name identify the change set."
-    ],
-    snippet: "$ git checkout -b feature/login\n$ git commit -am \"feat: login form\"\n$ git push origin feature/login\n<span class='c'>→ webhook fires → pipeline starts</span>"
-  },
-  {
-    id: "build", icon: "🔨", name: "2. Build", sub: "compile & package",
-    title: "Step 2 — Build",
-    def: "The CI server checks out the exact commit in a clean environment, installs dependencies and compiles/packages the app (JAR, Docker image, bundle…).",
-    learn: [
-      "Clean environment proves the build doesn't depend on one dev's laptop.",
-      "Dependencies come from a registry (npm, Maven, NuGet) with lockfiles.",
-      "Output is an immutable artifact tagged with the commit SHA."
-    ],
-    snippet: "pipeline:\n  build:\n    image: node:20\n    script:\n      - npm ci\n      - npm run build\n    artifacts:\n      paths: [dist/]"
-  },
-  {
-    id: "test", icon: "🧪", name: "3. Test", sub: "unit / lint / scan",
-    title: "Step 3 — Automated tests & scans",
-    def: "Unit tests, linting, coverage and security scans run against the artifact. A single failure stops the pipeline — broken code never moves forward.",
-    learn: [
-      "Fast tests first (unit), slower ones later (integration, e2e).",
-      "Quality gates: min coverage, zero critical vulnerabilities.",
-      "A red pipeline is good: it protected production."
-    ],
-    snippet: "$ npm run lint      <span class='c'>→ 0 problems</span>\n$ npm test          <span class='c'>→ 84 passed, 0 failed</span>\n$ npm audit --production  <span class='c'>→ no critical CVEs</span>"
-  },
-  {
-    id: "artifact", icon: "📦", name: "4. Artifact", sub: "store & version",
-    title: "Step 4 — Publish artifact",
-    def: "The verified build is pushed to an artifact repository (Docker registry, Nexus, Artifactory, GitHub Packages) tagged with the build number and commit SHA.",
-    learn: [
-      "Build once, deploy that same artifact everywhere — never rebuild per environment.",
-      "The SHA tag makes every deployment traceable to one commit.",
-      "Rollback = redeploy the previous artifact tag."
-    ],
-    snippet: "$ docker build -t myapp:1.4.2-a91f3c2 .\n$ docker push registry.local/myapp:1.4.2-a91f3c2"
-  },
-  {
-    id: "staging", icon: "🧭", name: "5. Deploy Staging", sub: "pre-prod",
-    title: "Step 5 — Deploy to Staging",
-    def: "The artifact deploys to a staging environment that mirrors production. Smoke tests and acceptance checks run there automatically.",
-    learn: [
-      "Staging uses production-like config, but safe test data.",
-      "Secrets are injected from a vault, never baked into the image.",
-      "Integration / e2e tests run against the real deployed app."
-    ],
-    snippet: "deploy-staging:\n  script:\n    - kubectl set image deploy/myapp myapp=registry.local/myapp:1.4.2-a91f3c2\n    - npm run test:e2e -- --base-url https://staging.example.com"
-  },
-  {
-    id: "approve", icon: "⏸️", name: "6. Approval", sub: "manual gate",
-    title: "Step 6 — Approval gate (Continuous Delivery)",
-    def: "With Continuous Delivery, a human decides when to release. With Continuous Deployment this step is removed and every passing build goes live automatically.",
-    learn: [
-      "Approval gates satisfy compliance / change-management rules.",
-      "Keep the gate short — it should be a click, not a meeting.",
-      "Remove it only when automated tests are strong enough."
-    ],
-    snippet: "deploy-production:\n  when: manual        <span class='c'># GitLab-style manual gate</span>\n  script: [ ./release.sh --env prod ]"
-  },
-  {
-    id: "prod", icon: "🏭", name: "7. Deploy Prod", sub: "release",
-    title: "Step 7 — Deploy to Production",
-    def: "The same artifact rolls out to production with a safe strategy: rolling update or blue/green, often behind feature flags and canary traffic shifting.",
-    learn: [
-      "Same artifact as staging — only configuration differs.",
-      "Rolling / blue-green deploy keeps downtime near zero.",
-      "Canary: serve 5% of traffic first, watch metrics, then ramp."
-    ],
-    snippet: "$ ./deploy.sh prod --strategy=blue-green\n<span class='c'>→ old (blue) kept warm for instant rollback</span>"
-  },
-  {
-    id: "monitor", icon: "📡", name: "8. Monitor", sub: "observe & rollback",
-    title: "Step 8 — Monitor & feedback loop",
-    def: "Dashboards, alerts and error tracking watch the release. If error rate or latency crosses a threshold, the pipeline can auto-rollback to the previous artifact.",
-    learn: [
-      "Golden signals: latency, traffic, errors, saturation.",
-      "Feedback flows back: bugs become new tests, closing the loop.",
-      "Metrics from production drive the next commit."
-    ],
-    snippet: "alert: error_rate_5m > 2%\naction: rollback to myapp:1.4.1\nnotify: #ops-channel"
-  }
+  { id:"commit",   icon:"📝", name:"1. Commit",        sub:"git push",
+    title:"Step 1 — Commit & Push (the trigger)",
+    def:"A developer finishes a feature, commits to a branch and pushes to the Git repository. The push event is the trigger that starts the whole pipeline.",
+    learn:["Developers work on short-lived feature branches; small commits merge fast.","The push webhook notifies the CI server (no one builds by hand).","Commit messages + branch name identify the change set."],
+    snippet:"$ git checkout -b feature/login\n$ git commit -am \"feat: login form\"\n$ git push origin feature/login\n<span class='c'>→ webhook fires → pipeline starts</span>" },
+  { id:"build",    icon:"🔨", name:"2. Build",         sub:"compile & package",
+    title:"Step 2 — Build",
+    def:"The CI server checks out the exact commit in a clean environment, installs dependencies and compiles/packages the app (JAR, Docker image, bundle…).",
+    learn:["Clean environment proves the build doesn't depend on one dev's laptop.","Dependencies come from a registry (npm, Maven, NuGet) with lockfiles.","Output is an immutable artifact tagged with the commit SHA."],
+    snippet:"pipeline:\n  build:\n    image: node:20\n    script:\n      - npm ci\n      - npm run build\n    artifacts:\n      paths: [dist/]" },
+  { id:"test",     icon:"🧪", name:"3. Test",          sub:"unit / lint / scan",
+    title:"Step 3 — Automated tests & scans",
+    def:"Unit tests, linting, coverage and security scans run against the artifact. A single failure stops the pipeline — broken code never moves forward.",
+    learn:["Fast tests first (unit), slower ones later (integration, e2e).","Quality gates: min coverage, zero critical vulnerabilities.","A red pipeline is good: it protected production."],
+    snippet:"$ npm run lint      <span class='c'>→ 0 problems</span>\n$ npm test          <span class='c'>→ 84 passed, 0 failed</span>\n$ npm audit --production  <span class='c'>→ no critical CVEs</span>" },
+  { id:"artifact", icon:"📦", name:"4. Artifact",      sub:"store & version",
+    title:"Step 4 — Publish artifact",
+    def:"The verified build is pushed to an artifact repository (Docker registry, Nexus, Artifactory, GitHub Packages) tagged with the build number and commit SHA.",
+    learn:["Build once, deploy that same artifact everywhere — never rebuild per environment.","The SHA tag makes every deployment traceable to one commit.","Rollback = redeploy the previous artifact tag."],
+    snippet:"$ docker build -t myapp:1.4.2-a91f3c2 .\n$ docker push registry.local/myapp:1.4.2-a91f3c2" },
+  { id:"staging",  icon:"🧭", name:"5. Deploy Staging",sub:"pre-prod",
+    title:"Step 5 — Deploy to Staging",
+    def:"The artifact deploys to a staging environment that mirrors production. Smoke tests and acceptance checks run there automatically.",
+    learn:["Staging uses production-like config, but safe test data.","Secrets are injected from a vault, never baked into the image.","Integration / e2e tests run against the real deployed app."],
+    snippet:"deploy-staging:\n  script:\n    - kubectl set image deploy/myapp myapp=registry.local/myapp:1.4.2-a91f3c2\n    - npm run test:e2e -- --base-url https://staging.example.com" },
+  { id:"approve",  icon:"⏸️", name:"6. Approval",      sub:"manual gate",
+    title:"Step 6 — Approval gate (Continuous Delivery)",
+    def:"With Continuous Delivery, a human decides when to release. With Continuous Deployment this step is removed and every passing build goes live automatically.",
+    learn:["Approval gates satisfy compliance / change-management rules.","Keep the gate short — it should be a click, not a meeting.","Remove it only when automated tests are strong enough."],
+    snippet:"deploy-production:\n  when: manual        <span class='c'># GitLab-style manual gate</span>\n  script: [ ./release.sh --env prod ]" },
+  { id:"prod",     icon:"🏭", name:"7. Deploy Prod",   sub:"release",
+    title:"Step 7 — Deploy to Production",
+    def:"The same artifact rolls out to production with a safe strategy: rolling update or blue/green, often behind feature flags and canary traffic shifting.",
+    learn:["Same artifact as staging — only configuration differs.","Rolling / blue-green deploy keeps downtime near zero.","Canary: serve 5% of traffic first, watch metrics, then ramp."],
+    snippet:"$ ./deploy.sh prod --strategy=blue-green\n<span class='c'>→ old (blue) kept warm for instant rollback</span>" },
+  { id:"monitor",  icon:"📡", name:"8. Monitor",       sub:"observe & rollback",
+    title:"Step 8 — Monitor & feedback loop",
+    def:"Dashboards, alerts and error tracking watch the release. If error rate or latency crosses a threshold, the pipeline can auto-rollback to the previous artifact.",
+    learn:["Golden signals: latency, traffic, errors, saturation.","Feedback flows back: bugs become new tests, closing the loop.","Metrics from production drive the next commit."],
+    snippet:"alert: error_rate_5m > 2%\naction: rollback to myapp:1.4.1\nnotify: #ops-channel" }
 ];
 
-/* ---------- DOM helpers ---------- */
 const pipelineEl = document.getElementById("pipeline");
 const termEl     = document.getElementById("term");
 const detailEl   = document.getElementById("detail");
@@ -325,16 +458,13 @@ const btnRun     = document.getElementById("btnRun");
 const btnFail    = document.getElementById("btnFail");
 const btnReset   = document.getElementById("btnReset");
 const btnApprove = document.getElementById("btnApprove");
-
 let running = false, failMode = false, timers = [];
 
-/* Build pipeline DOM with arrows between stages */
 (function buildDom(){
   STAGES.forEach((s, i) => {
     const el = document.createElement("div");
     el.className = "stage"; el.dataset.i = i; el.id = "stage-" + s.id;
-    el.innerHTML = `<div class="num">${i+1}</div><div class="icon">${s.icon}</div>
-                    <div class="name">${s.name}</div><div class="sub">${s.sub}</div>`;
+    el.innerHTML = `<div class="num">${i+1}</div><div class="icon">${s.icon}</div><div class="name">${s.name}</div><div class="sub">${s.sub}</div>`;
     el.addEventListener("click", () => showDetail(i));
     pipelineEl.appendChild(el);
     if (i < STAGES.length - 1) {
@@ -345,170 +475,269 @@ let running = false, failMode = false, timers = [];
   });
 })();
 
-/* ---------- Terminal ---------- */
-function log(text, cls){
-  const d = document.createElement("div");
-  d.className = "line " + (cls || "");
-  d.innerHTML = text;
-  termEl.appendChild(d);
-  termEl.scrollTop = termEl.scrollHeight;
-}
-
-/* ---------- Detail panel ---------- */
+function log(text, cls){ const d=document.createElement("div"); d.className="line "+(cls||""); d.innerHTML=text; termEl.appendChild(d); termEl.scrollTop=termEl.scrollHeight; }
 function showDetail(i){
-  const s = STAGES[i];
-  document.querySelectorAll(".stage").forEach(el => el.classList.remove("active"));
-  document.getElementById("stage-" + s.id).classList.add("active");
-  detailEl.innerHTML = `
-    <h3>${s.title}</h3>
-    <div class="def">${s.def}</div>
-    <ul class="learn">${s.learn.map(l => "<li>" + l + "</li>").join("")}</ul>
-    <div class="snippet">${s.snippet}</div>`;
+  const s=STAGES[i];
+  document.querySelectorAll(".stage").forEach(el=>el.classList.remove("active"));
+  document.getElementById("stage-"+s.id).classList.add("active");
+  detailEl.innerHTML=`<h3>${s.title}</h3><div class="def">${s.def}</div><ul class="learn">${s.learn.map(l=>"<li>"+l+"</li>").join("")}</ul><div class="snippet">${s.snippet}</div>`;
 }
+function setStatus(t,c){ statusTag.textContent=t; statusTag.style.color=c||"var(--muted)"; }
+function stageDone(i){ document.getElementById("stage-"+STAGES[i].id).classList.add("done"); }
+function stageFail(i){ document.getElementById("stage-"+STAGES[i].id).classList.add("failed"); }
+function arrowFlow(i,on){ document.getElementById("arrow-"+i).classList.toggle("flowing",!!on); }
+function clearArrows(){ document.querySelectorAll(".arrow").forEach(a=>a.classList.remove("flowing")); }
 
-/* ---------- Visual state helpers ---------- */
-function setStatus(t, color){
-  statusTag.textContent = t;
-  statusTag.style.color = color || "var(--muted)";
-}
-function stageDone(i){ document.getElementById("stage-" + STAGES[i].id).classList.add("done"); }
-function stageFail(i){ document.getElementById("stage-" + STAGES[i].id).classList.add("failed"); }
-function arrowFlow(i, on){ document.getElementById("arrow-" + i).classList.toggle("flowing", !!on); }
-function clearArrows(){ document.querySelectorAll(".arrow").forEach(a => a.classList.remove("flowing")); }
-
-/* ---------- Simulation ---------- */
 const sleep = ms => new Promise(r => timers.push(setTimeout(r, ms)));
 
 async function run(fail){
-  if (running) return;
-  reset(false);
-  running = true; failMode = fail;
-  btnRun.disabled = btnFail.disabled = true;
-  const ver = "1.4.2", sha = "a91f3c2";
-
-  setStatus("running", "var(--accent)");
-  log("$ git push origin feature/login", "t-mut");
-  log("Webhook received — pipeline #47 started for " + sha, "t-info");
-
-  for (let i = 0; i < STAGES.length; i++){
-    const s = STAGES[i];
+  if(running) return;
+  reset(false); running=true; failMode=fail;
+  btnRun.disabled=btnFail.disabled=true;
+  const ver="1.4.2", sha="a91f3c2";
+  setStatus("running","var(--accent)");
+  log("$ git push origin feature/login","t-mut");
+  log("Webhook received — pipeline #47 started for "+sha,"t-info");
+  for(let i=0;i<STAGES.length;i++){
+    const s=STAGES[i];
     showDetail(i);
-    if (i > 0) arrowFlow(i - 1, true);
+    if(i>0) arrowFlow(i-1,true);
     await sleep(900);
-
-    /* per-stage logs */
-    if (s.id === "commit")  log("Checked out commit " + sha, "t-info");
-    if (s.id === "build"){  log("npm ci … 214 packages installed", "t-mut");
-                            log("npm run build … bundle created (1.2 MB)", "t-ok"); }
-    if (s.id === "test"){
-      log("Running unit tests: 84 passed", "t-ok");
-      await sleep(600);
-      if (failMode){
-        log("FAIL  tests/login.spec.ts — password field not validated", "t-err");
-        log("Pipeline FAILED at stage: Test", "t-err");
-        log("Deployment blocked — nothing reached staging or production.", "t-warn");
-        setStatus("failed", "var(--err)"); stageFail(i); running = false;
-        btnRun.disabled = btnFail.disabled = false;
-        clearArrows(); return;
-      }
-      log("Lint: 0 problems  |  Coverage: 91%", "t-ok");
+    if(s.id==="commit")  log("Checked out commit "+sha,"t-info");
+    if(s.id==="build"){  log("npm ci … 214 packages installed","t-mut"); log("npm run build … bundle created (1.2 MB)","t-ok"); }
+    if(s.id==="test"){
+      log("Running unit tests: 84 passed","t-ok"); await sleep(600);
+      if(failMode){ log("FAIL  tests/login.spec.ts — password field not validated","t-err"); log("Pipeline FAILED at stage: Test","t-err"); log("Deployment blocked — nothing reached staging or production.","t-warn"); setStatus("failed","var(--err)"); stageFail(i); running=false; btnRun.disabled=btnFail.disabled=false; clearArrows(); return; }
+      log("Lint: 0 problems  |  Coverage: 91%","t-ok");
     }
-    if (s.id === "artifact"){ log("Pushed registry.local/myapp:" + ver + "-" + sha, "t-ok"); }
-    if (s.id === "staging"){
-      document.getElementById("stgSt").textContent = "v" + ver + "-" + sha.slice(0,7);
-      log("Deployed to STAGING — running e2e tests … passed", "t-ok");
-    }
-    if (s.id === "approve"){
-      log("Waiting for manual approval…", "t-warn");
-      setStatus("awaiting approval", "var(--warn)");
-      approval.classList.add("show");
-      clearArrows(); running = false;   /* resumed by approve button */
-      return;
-    }
-    if (s.id === "prod"){
-      document.getElementById("prdSt").textContent = "v" + ver + "-" + sha.slice(0,7);
-      log("Blue-green switch: prod traffic → myapp:" + ver, "t-ok");
-      log("Smoke checks on https://app.example.com … 200 OK", "t-ok");
-    }
-    if (s.id === "monitor"){
-      log("Dashboards updated — error rate 0.1%, latency p95 210 ms", "t-ok");
-      log("Pipeline #47 finished successfully ✔", "t-ok");
-    }
-
+    if(s.id==="artifact") log("Pushed registry.local/myapp:"+ver+"-"+sha,"t-ok");
+    if(s.id==="staging"){ document.getElementById("stgSt").textContent="v"+ver+"-"+sha.slice(0,7); log("Deployed to STAGING — running e2e tests … passed","t-ok"); }
+    if(s.id==="approve"){ log("Waiting for manual approval…","t-warn"); setStatus("awaiting approval","var(--warn)"); approval.classList.add("show"); clearArrows(); running=false; return; }
+    if(s.id==="prod"){ document.getElementById("prdSt").textContent="v"+ver+"-"+sha.slice(0,7); log("Blue-green switch: prod traffic → myapp:"+ver,"t-ok"); log("Smoke checks on https://app.example.com … 200 OK","t-ok"); }
+    if(s.id==="monitor"){ log("Dashboards updated — error rate 0.1%, latency p95 210 ms","t-ok"); log("Pipeline #47 finished successfully ✔","t-ok"); }
     stageDone(i);
-    if (i > 0) arrowFlow(i - 1, false);
+    if(i>0) arrowFlow(i-1,false);
     await sleep(500);
   }
-
-  setStatus("success", "var(--ok)");
+  setStatus("success","var(--ok)");
   document.getElementById("envPrd").classList.add("live");
-  running = false;
-  btnRun.disabled = btnFail.disabled = false;
+  running=false; btnRun.disabled=btnFail.disabled=false;
 }
 
 async function approve(){
-  if (running) return;
-  approval.classList.remove("show");
-  running = true;
-  setStatus("running", "var(--accent)");
-  stageDone(5);
-  await runFromProd();
-}
-async function runFromProd(){
-  showDetail(6);
-  document.getElementById("prdSt").textContent = "v1.4.2-a91f3c2";
-  log("Approved by release.manager — deploying…", "t-info");
-  await sleep(900);
-  stageDone(6);
-  log("Blue-green switch: prod traffic → myapp:1.4.2", "t-ok");
-  log("Smoke checks on https://app.example.com … 200 OK", "t-ok");
-  await sleep(700);
-  showDetail(7);
-  await sleep(900);
-  stageDone(7);
-  log("Dashboards updated — error rate 0.1%, latency p95 210 ms", "t-ok");
-  log("Pipeline #47 finished successfully ✔", "t-ok");
-  setStatus("success", "var(--ok)");
-  document.getElementById("envPrd").classList.add("live");
-  running = false;
-  btnRun.disabled = btnFail.disabled = false;
+  if(running) return;
+  approval.classList.remove("show"); running=true;
+  setStatus("running","var(--accent)"); stageDone(5);
+  showDetail(6); document.getElementById("prdSt").textContent="v1.4.2-a91f3c2";
+  log("Approved by release.manager — deploying…","t-info"); await sleep(900);
+  stageDone(6); log("Blue-green switch: prod traffic → myapp:1.4.2","t-ok"); log("Smoke checks on https://app.example.com … 200 OK","t-ok"); await sleep(700);
+  showDetail(7); await sleep(900);
+  stageDone(7); log("Dashboards updated — error rate 0.1%, latency p95 210 ms","t-ok"); log("Pipeline #47 finished successfully ✔","t-ok");
+  setStatus("success","var(--ok)"); document.getElementById("envPrd").classList.add("live");
+  running=false; btnRun.disabled=btnFail.disabled=false;
 }
 
-/* ---------- Reset ---------- */
 function reset(clearTerm){
-  timers.forEach(clearTimeout); timers = [];
-  running = false; failMode = false;
-  btnRun.disabled = btnFail.disabled = false;
-  approval.classList.remove("show");
-  document.querySelectorAll(".stage").forEach(el =>
-    el.classList.remove("done", "failed", "active"));
+  timers.forEach(clearTimeout); timers=[]; running=false; failMode=false;
+  btnRun.disabled=btnFail.disabled=false; approval.classList.remove("show");
+  document.querySelectorAll(".stage").forEach(el=>el.classList.remove("done","failed","active"));
   clearArrows();
-  ["devSt","stgSt","prdSt"].forEach(id =>
-    document.getElementById(id).textContent = "v1.0.0");
+  ["devSt","stgSt","prdSt"].forEach(id=>document.getElementById(id).textContent="v1.0.0");
   document.getElementById("envPrd").classList.remove("live");
-  setStatus("idle", "var(--muted)");
-  if (clearTerm !== false){
-    termEl.innerHTML = "";
-    detailEl.innerHTML = `
-      <h3>Welcome</h3>
-      <div class="def">CI/CD automates the path from <code>git push</code> to a running application.
-      Every stage below is automated except the optional approval gate.</div>
-      <ul class="learn">
-        <li><b>CI</b> merges code fast and keeps it always buildable and tested.</li>
-        <li><b>Continuous Delivery</b> keeps every good build ready to release.</li>
-        <li><b>Continuous Deployment</b> releases good builds automatically.</li>
-      </ul>`;
+  setStatus("idle","var(--muted)");
+  if(clearTerm!==false){
+    termEl.innerHTML="";
+    detailEl.innerHTML=`<h3>Welcome</h3><div class="def">CI/CD automates the path from <code>git push</code> to a running application. Every stage is automated — a failing check blocks the deployment.</div><ul class="learn"><li><b>CI</b> merges code fast and keeps it always buildable and tested.</li><li><b>Continuous Delivery</b> keeps every good build ready to release.</li><li><b>Continuous Deployment</b> releases good builds automatically, no human gate.</li></ul>`;
   }
 }
 
-btnRun.addEventListener("click", () => run(false));
-btnFail.addEventListener("click", () => run(true));
-btnReset.addEventListener("click", () => reset(true));
+btnRun.addEventListener("click", ()=>run(false));
+btnFail.addEventListener("click", ()=>run(true));
+btnReset.addEventListener("click", ()=>reset(true));
 btnApprove.addEventListener("click", approve);
-
-/* Show step 1 details on load */
 showDetail(0);
-log("Ready. Press “Run full pipeline” to watch a deployment.", "t-mut");
+log('Ready. Press "Run full pipeline" to watch a deployment.',"t-mut");
+
+/* ═══════════════════════════════════════════
+   LIVE GITHUB SECTION
+═══════════════════════════════════════════ */
+const OWNER = "ankilmodi", REPO = "cicd";
+const API    = "https://api.github.com";
+
+// Map real GitHub job names → step numbers + icons
+const JOB_MAP = [
+  { match: /build/i,       num:2, icon:"🔨", label:"Build",           desc:"Checkout code, assemble dist/, stamp build SHA" },
+  { match: /test/i,        num:3, icon:"🧪", label:"Test",            desc:"Validate HTML, check required content, verify build stamp" },
+  { match: /artifact/i,    num:4, icon:"📦", label:"Publish artifact", desc:"Publish immutable release-&lt;sha&gt; artifact (90-day retention)" },
+  { match: /staging/i,     num:5, icon:"🧭", label:"Deploy staging",   desc:"Verify staging copy matches release artifact → <a href='https://ankilmodi.github.io/cicd/staging/' target='_blank'>live staging ↗</a>" },
+  { match: /production/i,  num:6, icon:"🏭", label:"Deploy production",desc:"Auto-deploy to GitHub Pages production root → <a href='https://ankilmodi.github.io/cicd/' target='_blank'>live site ↗</a>" },
+  { match: /monitor/i,     num:8, icon:"📡", label:"Monitor",          desc:"Curl both endpoints, verify build stamp, confirm HTTP 200" },
+];
+
+function dur(start, end){
+  if(!start) return "";
+  const s = Math.round((new Date(end||Date.now()) - new Date(start)) / 1000);
+  return s < 60 ? s + "s" : Math.floor(s/60) + "m " + (s%60) + "s";
+}
+function timeAgo(iso){
+  if(!iso) return "—";
+  const s = Math.round((Date.now() - new Date(iso)) / 1000);
+  if(s < 60)   return s + "s ago";
+  if(s < 3600) return Math.floor(s/60) + "m ago";
+  if(s < 86400) return Math.floor(s/3600) + "h ago";
+  return Math.floor(s/86400) + "d ago";
+}
+function pillClass(status, conclusion){
+  if(status === "completed"){
+    if(conclusion === "success") return "pill-success";
+    if(conclusion === "failure" || conclusion === "cancelled") return "pill-failure";
+    return "pill-skipped";
+  }
+  if(status === "in_progress") return "pill-running";
+  return "pill-queued";
+}
+function pillLabel(status, conclusion){
+  if(status === "in_progress") return '<span class="spinner"></span> running';
+  if(status === "queued" || status === "waiting") return "⏳ queued";
+  if(conclusion === "success") return "✔ success";
+  if(conclusion === "failure") return "✖ failed";
+  if(conclusion === "skipped") return "⊘ skipped";
+  if(conclusion === "cancelled") return "⊘ cancelled";
+  return status;
+}
+function rowClass(status, conclusion){
+  if(status === "in_progress") return "s-running";
+  if(conclusion === "success") return "s-success";
+  if(conclusion === "failure") return "s-failure";
+  if(status === "queued" || status === "waiting") return "s-queued";
+  return "s-skipped";
+}
+
+async function loadRepoMeta(){
+  try {
+    const r = await fetch(`${API}/repos/${OWNER}/${REPO}`);
+    if(!r.ok) return;
+    const d = await r.json();
+    document.getElementById("repoStars").textContent   = d.stargazers_count;
+    document.getElementById("repoForks").textContent   = d.forks_count;
+    document.getElementById("repoBranch").textContent  = d.default_branch;
+    document.getElementById("repoUpdated").textContent = timeAgo(d.pushed_at);
+  } catch(e){}
+}
+
+async function loadRun(){
+  const icon = document.getElementById("refreshIcon");
+  icon.textContent = "⏳";
+  document.getElementById("runInfo").innerHTML = '<span class="spinner"></span> Fetching latest run from GitHub API…';
+  document.getElementById("stepsGrid").innerHTML = '<div class="no-data"><span class="spinner"></span> Loading…</div>';
+  try {
+    // Latest run on main
+    const runsResp = await fetch(`${API}/repos/${OWNER}/${REPO}/actions/runs?branch=main&per_page=1`);
+    if(!runsResp.ok) throw new Error("API " + runsResp.status);
+    const runs = await runsResp.json();
+    if(!runs.workflow_runs || !runs.workflow_runs.length){
+      document.getElementById("runInfo").textContent = "No pipeline runs found.";
+      document.getElementById("stepsGrid").innerHTML = '<div class="no-data">No runs yet — push to main to trigger the pipeline.</div>';
+      icon.textContent = "🔄"; return;
+    }
+    const run = runs.workflow_runs[0];
+    const sha7 = run.head_sha.slice(0,7);
+    const overallPill = `<span class="pill ${pillClass(run.status,run.conclusion)}">${pillLabel(run.status,run.conclusion)}</span>`;
+    document.getElementById("runInfo").innerHTML =
+      `Run <a href="${run.html_url}" target="_blank">#${run.run_number}</a> &nbsp;|&nbsp;
+       Commit <a href="https://github.com/${OWNER}/${REPO}/commit/${run.head_sha}" target="_blank">${sha7}</a>
+       &mdash; <i>${(run.head_commit&&run.head_commit.message||'').split('\n')[0].slice(0,70)}</i>
+       &nbsp;|&nbsp; ${overallPill}
+       &nbsp;|&nbsp; Started ${timeAgo(run.created_at)}
+       &nbsp;|&nbsp; Duration: ${dur(run.created_at, run.updated_at)}`;
+
+    // Jobs for this run
+    const jobsResp = await fetch(`${API}/repos/${OWNER}/${REPO}/actions/runs/${run.id}/jobs`);
+    const jobsData = await jobsResp.json();
+    const jobs = jobsData.jobs || [];
+
+    if(!jobs.length){
+      document.getElementById("stepsGrid").innerHTML = '<div class="no-data">No job data available yet.</div>';
+      icon.textContent = "🔄"; return;
+    }
+
+    // Build rows
+    let html = "";
+    // First row: Commit/trigger (always shown as synthetic step 1)
+    html += `
+      <div class="step-row s-success">
+        <div class="step-num">1</div>
+        <div class="step-icon">📝</div>
+        <div class="step-body">
+          <div class="step-name">Commit &amp; Push — Trigger</div>
+          <div class="step-desc">
+            Branch: <code>main</code> &nbsp;·&nbsp;
+            Commit: <a href="https://github.com/${OWNER}/${REPO}/commit/${run.head_sha}" target="_blank">${sha7}</a>
+            &nbsp;·&nbsp; Message: <i>${(run.head_commit&&run.head_commit.message||'').split('\n')[0].slice(0,55)}</i>
+          </div>
+        </div>
+        <div class="step-status">
+          <span class="pill pill-success">✔ pushed</span>
+          <div class="step-duration">${timeAgo(run.created_at)}</div>
+        </div>
+      </div>`;
+
+    // Real job rows
+    jobs.forEach(job => {
+      const map = JOB_MAP.find(m => m.match.test(job.name)) || { num:"?", icon:"⚙️", label: job.name, desc: "" };
+      html += `
+        <div class="step-row ${rowClass(job.status, job.conclusion)}">
+          <div class="step-num">${map.num}</div>
+          <div class="step-icon">${map.icon}</div>
+          <div class="step-body">
+            <div class="step-name">${map.label}</div>
+            <div class="step-desc">
+              ${map.desc}
+              &nbsp;·&nbsp; <a href="${job.html_url}" target="_blank">View logs ↗</a>
+            </div>
+          </div>
+          <div class="step-status">
+            <span class="pill ${pillClass(job.status,job.conclusion)}">${pillLabel(job.status,job.conclusion)}</span>
+            <div class="step-duration">${dur(job.started_at, job.completed_at)}</div>
+          </div>
+        </div>`;
+    });
+
+    // Monitor row (step 8) if not already in jobs
+    if(!jobs.find(j=>/monitor/i.test(j.name))){
+      html += `
+        <div class="step-row s-queued">
+          <div class="step-num">8</div>
+          <div class="step-icon">📡</div>
+          <div class="step-body">
+            <div class="step-name">Monitor</div>
+            <div class="step-desc">Verify production &amp; staging endpoints return HTTP 200 with correct build stamp</div>
+          </div>
+          <div class="step-status"><span class="pill pill-queued">⏳ pending</span></div>
+        </div>`;
+    }
+
+    document.getElementById("stepsGrid").innerHTML = html;
+    icon.textContent = "🔄";
+    // Auto-refresh if run is still in progress
+    if(run.status === "in_progress" || run.status === "queued"){
+      setTimeout(loadRun, 15000);
+    }
+  } catch(e){
+    document.getElementById("runInfo").textContent = "Could not load GitHub data (rate limit or network). Try refreshing.";
+    document.getElementById("stepsGrid").innerHTML = `<div class="no-data">⚠️ ${e.message} — <a href="https://github.com/${OWNER}/${REPO}/actions" target="_blank" style="color:var(--accent)">View on GitHub ↗</a></div>`;
+    icon.textContent = "🔄";
+  }
+}
+
+function copyClone(){
+  navigator.clipboard.writeText("git clone https://github.com/ankilmodi/cicd.git")
+    .then(()=>{ const b=document.querySelector(".copy-btn"); b.textContent="Copied!"; setTimeout(()=>b.textContent="Copy",2000); });
+}
+
+// Initial load
+loadRepoMeta();
+loadRun();
 </script>
 </body>
 </html>
