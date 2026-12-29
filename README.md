@@ -1,27 +1,28 @@
 # CI/CD Deployment Demo
 
-An interactive single-page demo that explains the CI/CD deployment process step by step
-(commit → build → test → artifact → staging → approval → production → monitor).
+An interactive single-page demo that explains the CI/CD deployment process step by step,
+plus a real pipeline in this repo that follows the same stages.
 
-## Live site (GitHub Pages)
+## Live environments
 
-https://ankilmodi.github.io/cicd/
+- **Production:** https://ankilmodi.github.io/cicd/
+- **Staging:** https://ankilmodi.github.io/cicd/staging/
 
-## Local usage
+## The real pipeline (`.github/workflows/deploy.yml`)
 
-- Open `index.html` directly in a browser, or
-- Serve from XAMPP: http://localhost/CICD/index.html
+Every push to `main` runs these jobs in order. Any failure stops the chain before production:
 
-## How the real pipeline works
+| Job | Stage | What it does |
+|---|---|---|
+| `build` | Build | Checks out the commit, assembles `dist/`, stamps the build with the commit SHA |
+| `test` | Test | Validates the built files; a red job blocks all later stages |
+| `artifact` | Artifact | Publishes the immutable `release-<sha>` artifact reused by both deploys |
+| `deploy-staging` | Deploy staging | Deploys the artifact and serves it at `/cicd/staging/` |
+| `deploy-production` | Approval → prod | Waits for reviewer approval of the `production` environment, then deploys to the site root |
+| `monitor` | Monitor | Verifies both live endpoints return HTTP 200 with this build's stamp |
 
-| Stage | What happens here |
-|---|---|
-| Trigger | `git push` to `main` starts the workflow (`.github/workflows/deploy.yml`) |
-| Build/CI | Workflow validates the site files and uploads a Pages artifact |
-| Deploy/CD | `actions/deploy-pages` publishes the artifact to GitHub Pages |
-| Monitor | Check the Actions tab for run status; the site URL always serves the latest green build |
-
-Failing checks block deployment — nothing is published from a broken commit.
+The approval gate is a GitHub **environment protection rule** (`production` requires a reviewer),
+which is what distinguishes Continuous Delivery from Continuous Deployment here.
 
 ## Deploying a change
 
@@ -31,4 +32,10 @@ git commit -m "update demo"
 git push origin main
 ```
 
-The workflow runs automatically and the live site updates in about a minute.
+Then open the Actions tab: the run pauses at "6-7 · Approval gate → Deploy production"
+until someone approves it (also reviewable under Settings → Environments → production).
+
+## Local usage
+
+- Open `index.html` directly in a browser, or
+- Serve from XAMPP: http://localhost/CICD/index.html

@@ -1,4 +1,4 @@
-name: CI/CD — Build & Deploy to GitHub Pages
+name: CI/CD — build, test, artifact, staging, approval, production, monitor
 
 on:
   push:
@@ -12,36 +12,166 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  # ---------- CI: verify the site ----------
+  # ---------- Step 2: BUILD ----------
   build:
+    name: 2 · Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: CI checks (HTML present & well-formed)
+      - name: Assemble site artifact (compile/package)
         run: |
-          echo "Step 2 (Build/Verify): checking site files"
-          test -f index.html || { echo "::error::index.html missing"; exit 1; }
-          grep -qi "<html" index.html || { echo "::error::index.html malformed"; exit 1; }
-          echo "index.html OK"
+          echo "Building site from commit ${GITHUB_SHA}"
+          mkdir -p dist/staging
+          cp index.html dist/index.html
+          cp index.html dist/staging/index.html
+          # stamp the immutable build version (commit SHA) into both copies
+          sed -i "s|</title>| — build ${GITHUB_SHA::7}</title>|" dist/index.html dist/staging/index.html
+          echo "dist/ contents:"; find dist -type f
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: dist/
+          retention-days: 30
+
+  # ---------- Step 3: TEST ----------
+  test:
+    name: 3 · Test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          merge-multiple: true
+          path: dist/
+
+      - name: Run checks (a failure blocks every later stage)
+        run: |
+          set -e
+          test -f dist/index.html          || { echo "::error::index.html missing"; exit 1; }
+          test -f dist/staging/index.html   || { echo "::error::staging page missing"; exit 1; }
+          grep -qi "<html" dist/index.html  || { echo "::error::index.html malformed"; exit 1; }
+          grep -q  "</html>" dist/index.html || { echo "::error::index.html not closed"; exit 1; }
+          grep -q  "Run full pipeline" dist/index.html || { echo "::error::demo controls missing"; exit 1; }
+          echo "All checks passed ✔"
+
+  # ---------- Step 4: ARTIFACT ----------
+  artifact:
+    name: 4 · Publish artifact
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified build
+        uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          merge-multiple: true
+          path: dist/
+
+      - name: Publish versioned release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: dist/
+          retention-days: 90
+
+      - name: Artifact registry listing
+        run: |
+          echo "Immutable artifact release-${GITHUB_SHA} published."
+          echo "Deployments below reuse this exact artifact — never rebuilt."
+          find dist -type f -exec sha256sum {} \;
+
+  # ---------- Step 5: DEPLOY STAGING ----------
+  deploy-staging:
+    name: 5 · Deploy staging
+    needs: artifact
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://ankilmodi.github.io/cicd/staging/
+    steps:
+      - name: Download release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: dist/
+
+      - name: Staging smoke tests
+        run: |
+          grep -q "build ${GITHUB_SHA::7}" dist/staging/index.html \
+            || { echo "::error::staging page is not this build"; exit 1; }
+          echo "Staging copy matches artifact ✔"
+
+      - name: Deploy to GitHub Pages (staging included)
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist/
 
-  # ---------- CD: publish ----------
-  deploy:
-    needs: build
+      - name: Deploy
+        uses: actions/deploy-pages@v4
+
+  # ---------- Step 6 + 7: APPROVAL GATE, then DEPLOY PRODUCTION ----------
+  deploy-production:
+    name: 6-7 · Approval gate → Deploy production
+    needs: deploy-staging
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: production        # protected: waits for reviewer approval
+      url: https://ankilmodi.github.io/cicd/
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Download release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: dist/
+
+      - name: Deploy to GitHub Pages (production root)
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # ---------- Step 8: MONITOR ----------
+  monitor:
+    name: 8 · Monitor
+    needs: deploy-production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify production endpoint
+        run: |
+          for i in 1 2 3 4 5; do
+            code=$(curl -s -o /tmp/prod.html -w "%{http_code}" https://ankilmodi.github.io/cicd/)
+            [ "$code" = "200" ] && break
+            echo "attempt $i: HTTP $code — retrying"; sleep 10
+          done
+          [ "$code" = "200" ] || { echo "::error::production check failed"; exit 1; }
+          grep -q "build ${GITHUB_SHA::7}" /tmp/prod.html \
+            || { echo "::error::live site is not running this build"; exit 1; }
+          echo "Production is serving build ${GITHUB_SHA::7} ✔ (HTTP 200)"
+
+      - name: Verify staging endpoint
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" https://ankilmodi.github.io/cicd/staging/)
+          echo "Staging HTTP $code"
+          [ "$code" = "200" ] || exit 1
+
+      - name: Summary
+        run: |
+          echo "Pipeline finished: build → test → artifact → staging → approval → production → monitor ✔"
