@@ -112,11 +112,11 @@ jobs:
 
   # ---------- Step 6 + 7: APPROVAL GATE, then DEPLOY PRODUCTION ----------
   deploy-production:
-    name: 6-7 · Approval gate → Deploy production
+    name: 6-7 · Deploy production
     needs: deploy-staging
     runs-on: ubuntu-latest
     environment:
-      name: production        # protected: waits for reviewer approval
+      name: production        # auto-deploy: no reviewer gate on this environment
       url: https://ankilmodi.github.io/cicd/
     steps:
       - name: Download release artifact
@@ -161,28 +161,4 @@ jobs:
           echo "Staging HTTP $code"
           [ "$code" = "200" ] || exit 1
 
-  # ---------- Step 9: OPTIONAL — Deploy to Vercel ----------
-  deploy-vercel:
-    name: 9 · Deploy Vercel (optional)
-    needs: monitor
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Deploy to Vercel
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo "Vercel secrets not configured — skipping Vercel deployment."
-            echo "Add VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID as repository secrets to enable it."
-            exit 0
-          fi
-          npm i -g vercel@latest
-          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
-          vercel build --prod --token="$VERCEL_TOKEN"
-          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
 
